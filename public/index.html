@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanban Board</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-left">
+      <h1>Kanban Board</h1>
+      <span class="api-badge">API-backed</span>
+    </div>
+    <div class="header-right">
+      <input type="text" id="search-input" placeholder="Search tasks…" autocomplete="off" />
+      <button id="clear-all-btn" class="btn-danger">Clear All</button>
+    </div>
+  </header>
+
+  <!-- Add task form -->
+  <section class="add-task-bar">
+    <input type="text" id="new-task-input" placeholder="New task title…" maxlength="120" autocomplete="off" />
+    <select id="new-task-priority">
+      <option value="low">Low priority</option>
+      <option value="medium" selected>Medium priority</option>
+      <option value="high">High priority</option>
+    </select>
+    <select id="new-task-column">
+      <option value="todo">To Do</option>
+      <option value="inprogress">In Progress</option>
+      <option value="done">Done</option>
+    </select>
+    <button id="add-task-btn" class="btn-primary">+ Add Task</button>
+  </section>
+
+  <!-- Board -->
+  <main class="board">
+    <div class="column" id="col-todo" data-column="todo">
+      <div class="column-header">
+        <span class="column-title">To Do</span>
+        <span class="column-count" id="count-todo">0</span>
+      </div>
+      <div class="card-list" id="list-todo"></div>
+    </div>
+
+    <div class="column" id="col-inprogress" data-column="inprogress">
+      <div class="column-header">
+        <span class="column-title">In Progress</span>
+        <span class="column-count" id="count-inprogress">0</span>
+      </div>
+      <div class="card-list" id="list-inprogress"></div>
+    </div>
+
+    <div class="column" id="col-done" data-column="done">
+      <div class="column-header">
+        <span class="column-title">Done</span>
+        <span class="column-count" id="count-done">0</span>
+      </div>
+      <div class="card-list" id="list-done"></div>
+    </div>
+  </main>
+
+  <!-- Edit modal -->
+  <div id="edit-modal" class="modal-overlay" hidden>
+    <div class="modal">
+      <h2>Edit Task</h2>
+      <input type="text" id="edit-title-input" maxlength="120" />
+      <select id="edit-priority-select">
+        <option value="low">Low priority</option>
+        <option value="medium">Medium priority</option>
+        <option value="high">High priority</option>
+      </select>
+      <div class="modal-actions">
+        <button id="edit-save-btn" class="btn-primary">Save</button>
+        <button id="edit-cancel-btn" class="btn-secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm modal -->
+  <div id="confirm-modal" class="modal-overlay" hidden>
+    <div class="modal">
+      <p id="confirm-message"></p>
+      <div class="modal-actions">
+        <button id="confirm-ok-btn" class="btn-primary">Confirm</button>
+        <button id="confirm-cancel-btn" class="btn-secondary">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
